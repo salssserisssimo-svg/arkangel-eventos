@@ -1,9 +1,8 @@
-
 <?php
-$host = getenv("DB_HOST") ?: "localhost";
-$usuario = getenv("DB_USER") ?: "root";
-$contrasena = getenv("DB_PASSWORD") ?: "";
-$base_datos = getenv("DB_NAME") ?: "arkangel_eventos";
+$host = "sql201.infinityfree.com";
+$usuario = "if0_43649209";
+$contrasena = "Gogegi19";
+$base_datos = "if0_43649209_arkangel_eventos";
 
 $conexion = new mysqli(
     $host,
@@ -14,12 +13,7 @@ $conexion = new mysqli(
 
 if ($conexion->connect_error) {
     http_response_code(500);
-    header("Content-Type: application/json; charset=utf-8");
-    echo json_encode([
-        "ok" => false,
-        "mensaje" => "Error de conexión a la base de datos."
-    ]);
-    exit;
+    die("Error de conexión a MySQL");
 }
 
 $conexion->set_charset("utf8mb4");
