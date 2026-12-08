@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arkangel Eventos | Organización de Bodas y Celebraciones</title>
+  <meta name="description" content="Arkangel Eventos organiza bodas, cumpleaños, bautizos y despedidas de soltero. Salones Gabriel, Rafael y Miguel y atención personalizada." />
+  <meta name="theme-color" content="#151c3b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrapper">
+      <a href="#inicio" class="logo" aria-label="Arkangel Eventos - Inicio">
+        Arkangel <span>Eventos</span>
+      </a>
+      <nav aria-label="Menú principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Eventos</a></li>
+          <li><a href="#salones">Salones</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#registro">Presupuesto</a></li>
+          <li><a href="admin.php" class="nav-privado">Panel Privado</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="inicio" class="hero hero-banner-completo" aria-label="Portada Arkangel Eventos">
+      <div class="hero-media">
+        <img
+          src="fotos/portada/portada_2.jpg"
+          onerror="this.src='fotos/portada/portada.jpg'"
+          alt="Arkangel Eventos - Creamos momentos inolvidables"
+          class="hero-imagen-limpia"
+        />
+        <div class="hero-overlay">
+          <span class="hero-kicker">Salones Gabriel, Rafael y Miguel</span>
+          <h1>Celebraciones con elegancia y detalle</h1>
+          <p>Diseñamos bodas, cumpleaños, bautizos y eventos memorables con coordinación integral.</p>
+          <div class="hero-barra-acciones">
+            <button type="button" class="btn btn-dorado" onclick="irARegistro()">
+              Planificar mi evento
+            </button>
+            <a href="#salones" class="btn btn-light-outline">Ver Salones</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="section-header">
+        <span>Nuestras Especialidades</span>
+        <h2>Elige el evento que deseas organizar</h2>
+      </div>
+
+      <div class="servicios-grid">
+        <article class="card">
+          <div class="card-img-box">
+            <img src="fotos/matrimonios/foto1.jpg" onerror="this.src='fotos/salones/gabriel.jpg'" alt="Decoración de matrimonio elegante" />
+            <span class="card-tag tag-boda">Matrimonios</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>Matrimonios y Bodas</h3>
+              <p>Ceremonia, banquete, arreglos florales con acentos dorados, iluminación y coordinación integral.</p>
+            </div>
+            <button type="button" class="btn" onclick="seleccionarEvento('Matrimonio / Boda')">
+              Ver Fotos y Elegir
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img-box">
+            <img src="fotos/cumpleanos/foto1.jpg" onerror="this.src='fotos/salones/gabriel.jpg'" alt="Celebración de cumpleaños" />
+            <span class="card-tag tag-cumple">Cumpleaños</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>Celebración de Cumpleaños</h3>
+              <p>Producción temática, iluminación festiva, centros de mesa, fotografía y música para todas las edades.</p>
+            </div>
+            <button type="button" class="btn" onclick="seleccionarEvento('Cumpleaños')">
+              Ver Fotos y Elegir
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img-box">
+            <img src="fotos/bautizos/foto1.jpg" onerror="this.src='fotos/salones/rafael.jpg'" alt="Montaje elegante para bautizo" />
+            <span class="card-tag tag-bautizo">Bautizos</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>Bautizos Especiales</h3>
+              <p>Ambientes luminosos y elegantes, cortinajes claros, catering y atención cuidada para tu familia.</p>
+            </div>
+            <button type="button" class="btn" onclick="seleccionarEvento('Bautizo')">
+              Ver Fotos y Elegir
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img-box">
+            <img src="fotos/despedidas/foto1.jpg" onerror="this.src='fotos/salones/miguel.jpg'" alt="Celebración nocturna de despedida de soltero" />
+            <span class="card-tag tag-despedida">Despedidas VIP</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>Despedidas de Soltero</h3>
+              <p>Espacios amplios, iluminación escénica, ambientación moderna y experiencias a medida.</p>
+            </div>
+            <button type="button" class="btn" onclick="seleccionarEvento('Despedida de soltero')">
+              Ver Fotos y Elegir
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="salones" class="salones-section">
+      <div class="section-header">
+        <span>Espacios Disponibles</span>
+        <h2>Nuestros Salones según capacidad y tamaño</h2>
+      </div>
+
+      <div class="salones-grid">
+        <article class="salon-card">
+          <div class="salon-img-box">
+            <img src="fotos/salones/gabriel.jpg" onerror="this.src='fotos/Salon Gabriel.jpg'" alt="Salón Gabriel" />
+          </div>
+          <div class="salon-header">
+            <span class="salon-badge">Celebración Fucsia & Oro</span>
+            <h3>Salón Gabriel</h3>
+            <p class="salon-cotizacion">Cotización personalizada según tu evento</p>
+          </div>
+          <ul class="salon-specs">
+            <li><span>Superficie</span><strong>140 m²</strong></li>
+            <li><span>Capacidad</span><strong>Hasta 12 mesas</strong></li>
+            <li><span>Estilo</span><strong>Luz fucsia, flores y oro</strong></li>
+          </ul>
+          <button type="button" class="btn" onclick="seleccionarSalon('Salón Gabriel (140 m² · Hasta 12 mesas)')">
+            Cotizar Salón Gabriel
+          </button>
+        </article>
+
+        <article class="salon-card salon-destacado">
+          <div class="salon-img-box">
+            <img src="fotos/salones/rafael.jpg" onerror="this.src='fotos/Salon Rafael.jpg'" alt="Salón Rafael" />
+          </div>
+          <div class="salon-header">
+            <span class="salon-badge salon-badge-gold">Más Elegido · Intermedio</span>
+            <h3>Salón Rafael</h3>
+            <p class="salon-cotizacion">Cotización personalizada según tu evento</p>
+          </div>
+          <ul class="salon-specs">
+            <li><span>Superficie</span><strong>260 m²</strong></li>
+            <li><span>Capacidad</span><strong>Hasta 24 mesas</strong></li>
+            <li><span>Estilo</span><strong>Cortinajes claros y luz escénica</strong></li>
+          </ul>
+          <button type="button" class="btn" onclick="seleccionarSalon('Salón Rafael (260 m² · Hasta 24 mesas)')">
+            Cotizar Salón Rafael
+          </button>
+        </article>
+
+        <article class="salon-card">
+          <div class="salon-img-box">
+            <img src="fotos/salones/miguel.jpg" onerror="this.src='fotos/Salon Miguel.jpg'" alt="Salón Miguel" />
+          </div>
+          <div class="salon-header">
+            <span class="salon-badge">Gran Formato</span>
+            <h3>Salón Miguel</h3>
+            <p class="salon-cotizacion">Cotización personalizada según tu evento</p>
+          </div>
+          <ul class="salon-specs">
+            <li><span>Superficie</span><strong>450 m²</strong></li>
+            <li><span>Capacidad</span><strong>Hasta 40 mesas</strong></li>
+            <li><span>Estilo</span><strong>Gran aforo y montaje amplio</strong></li>
+          </ul>
+          <button type="button" class="btn" onclick="seleccionarSalon('Salón Miguel (450 m² · Hasta 40 mesas)')">
+            Cotizar Salón Miguel
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section id="galeria" class="galeria-section">
+      <div class="section-header">
+        <span>Portafolio Visual</span>
+        <h2>Momentos creados por Arkangel Eventos</h2>
+      </div>
+
+      <div class="filtros-galeria" role="tablist" aria-label="Filtrar galería por tipo de evento">
+        <button type="button" class="btn-filtro activo" data-filtro="" onclick="cerrarGaleriaEvento()">Todos</button>
+        <button type="button" class="btn-filtro" data-filtro="Matrimonio / Boda" onclick="mostrarFotosDeEvento('Matrimonio / Boda')">Matrimonios</button>
+        <button type="button" class="btn-filtro" data-filtro="Cumpleaños" onclick="mostrarFotosDeEvento('Cumpleaños')">Cumpleaños</button>
+        <button type="button" class="btn-filtro" data-filtro="Bautizo" onclick="mostrarFotosDeEvento('Bautizo')">Bautizos</button>
+        <button type="button" class="btn-filtro" data-filtro="Despedida de soltero" onclick="mostrarFotosDeEvento('Despedida de soltero')">Despedidas</button>
+      </div>
+
+      <div id="visorCategoria" class="visor-categoria" style="display: none;">
+        <div class="visor-header">
+          <h3 id="tituloCategoria">Fotos del evento</h3>
+          <div class="visor-acciones">
+            <button type="button" class="btn" onclick="irARegistro()">Cotizar este evento</button>
+            <button type="button" class="btn btn-outline" onclick="cerrarGaleriaEvento()">Ver todas</button>
+          </div>
+        </div>
+        <div id="fotosCategoriaGrid" class="galeria-grid"></div>
+      </div>
+
+      <div id="galeriaGeneralGrid" class="galeria-grid">
+        <div class="foto-slot" role="button" tabindex="0" onclick="abrirLightbox(this)" onkeydown="if(event.key==='Enter'||event.key===' ') abrirLightbox(this)">
+          <img src="fotos/salones/gabriel.jpg" onerror="this.src='fotos/Salon Gabriel.jpg'" alt="Salón Gabriel en tono fucsia y dorado" />
+          <div class="foto-caption">Salón Gabriel · Fucsia, Flores & Oro</div>
+        </div>
+        <div class="foto-slot" role="button" tabindex="0" onclick="abrirLightbox(this)" onkeydown="if(event.key==='Enter'||event.key===' ') abrirLightbox(this)">
+          <img src="fotos/salones/rafael.jpg" onerror="this.src='fotos/Salon Rafael.jpg'" alt="Salón Rafael con mesas redondas" />
+          <div class="foto-caption">Salón Rafael · Banquete & Elegancia</div>
+        </div>
+        <div class="foto-slot" role="button" tabindex="0" onclick="abrirLightbox(this)" onkeydown="if(event.key==='Enter'||event.key===' ') abrirLightbox(this)">
+          <img src="fotos/salones/miguel.jpg" onerror="this.src='fotos/Salon Miguel.jpg'" alt="Salón Miguel iluminado" />
+          <div class="foto-caption">Salón Miguel · Iluminación Azul & Gala</div>
+        </div>
+        <div class="foto-slot" role="button" tabindex="0" onclick="abrirLightbox(this)" onkeydown="if(event.key==='Enter'||event.key===' ') abrirLightbox(this)">
+          <img src="fotos/portada/portada_2.jpg" onerror="this.src='fotos/portada/portada.jpg'" alt="Identidad Arkangel Eventos" />
+          <div class="foto-caption">Arkangel Eventos · Momentos Inolvidables</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="clientes-layout" style="max-width: 720px; margin: 0 auto;">
+      <div id="registro" class="panel panel-highlight">
+        <div class="section-header">
+          <span>Atención Personalizada</span>
+          <h2>Solicitar Presupuesto</h2>
+        </div>
+
+        <div id="seleccionResumen" class="seleccion-resumen" aria-live="polite"></div>
+
+        <div class="form-group">
+          <label for="nombreCliente">Nombre completo *</label>
+          <input type="text" id="nombreCliente" placeholder="Ej. Camila Rodríguez" autocomplete="name" />
+        </div>
+
+        <div class="form-group">
+          <label for="correoCliente">Correo electrónico *</label>
+          <input type="email" id="correoCliente" placeholder="camila@correo.com" autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="telefonoCliente">Teléfono / WhatsApp</label>
+          <input type="tel" id="telefonoCliente" placeholder="Ej. +34 612 345 678" autocomplete="tel" />
+        </div>
+
+        <div class="form-group">
+          <label for="tipoEvento">Tipo de evento *</label>
+          <select id="tipoEvento" onchange="alCambiarSelector()">
+            <option value="">-- Selecciona una opción --</option>
+            <option value="Matrimonio / Boda">Matrimonio / Boda</option>
+            <option value="Cumpleaños">Cumpleaños</option>
+            <option value="Bautizo">Bautizo</option>
+            <option value="Despedida de soltero">Despedida de soltero</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="fechaEvento">Fecha del evento</label>
+            <input type="date" id="fechaEvento" />
+          </div>
+
+          <div class="form-group">
+            <label for="invitados">Invitados aprox.</label>
+            <input type="number" id="invitados" min="1" placeholder="Ej. 100" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="detalles">Salón elegido, comentarios o temática</label>
+          <textarea id="detalles" rows="3" placeholder="Ej. Salón Rafael, temática elegante en blanco y dorado..."></textarea>
+        </div>
+
+        <div class="form-buttons">
+          <button type="button" class="btn" id="btnGuardarCliente" onclick="guardarCliente()">
+            Enviar Solicitud
+          </button>
+          <button type="button" class="btn btn-outline" onclick="limpiarFormulario()">
+            Limpiar Campos
+          </button>
+        </div>
+
+        <div id="mensajeAlerta" class="alerta" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="lightboxModal" class="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de fotografía" onclick="cerrarLightboxFondo(event)">
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-close" onclick="cerrarLightbox()" aria-label="Cerrar imagen">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div>
+        <strong>Arkangel Eventos</strong>
+        <p>© 2026 Todos los derechos reservados · Salones Gabriel, Rafael y Miguel.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#servicios">Eventos</a>
+        <a href="#salones">Salones</a>
+        <a href="#galeria">Galería</a>
+        <a href="#registro">Presupuesto</a>
+        <a href="admin.php">Administración</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const galeriasPorEvento = {
+      "Matrimonio / Boda": {
+        titulo: "Galería de Matrimonios y Bodas",
+        carpeta: "fotos/matrimonios",
+        fallback: "fotos/salones/gabriel.jpg",
+        fotos: [
+          { archivo: "foto1.jpg", texto: "Ceremonia y decoración floral" },
+          { archivo: "foto2.jpg", texto: "Banquete y mesas de invitados" },
+          { archivo: "foto3.jpg", texto: "Celebración y primer baile" }
+        ]
+      },
+      "Cumpleaños": {
+        titulo: "Galería de Celebración de Cumpleaños",
+        carpeta: "fotos/cumpleanos",
+        fallback: "fotos/salones/gabriel.jpg",
+        fotos: [
+          { archivo: "foto1.jpg", texto: "Ambientación temática y detalles" },
+          { archivo: "foto2.jpg", texto: "Mesa dulce y pastel" },
+          { archivo: "foto3.jpg", texto: "Fiesta, luces y animación" }
+        ]
+      },
+      "Bautizo": {
+        titulo: "Galería de Bautizos",
+        carpeta: "fotos/bautizos",
+        fallback: "fotos/salones/rafael.jpg",
+        fotos: [
+          { archivo: "foto1.jpg", texto: "Decoración cálida y familiar" },
+          { archivo: "foto2.jpg", texto: "Detalles y recuerdos personalizados" },
+          { archivo: "foto3.jpg", texto: "Mesa principal y catering" }
+        ]
+      },
+      "Despedida de soltero": {
+        titulo: "Galería de Despedidas de Soltero",
+        carpeta: "fotos/despedidas",
+        fallback: "fotos/salones/miguel.jpg",
+        fotos: [
+          { archivo: "foto1.jpg", texto: "Fiesta nocturna y luces" },
+          { archivo: "foto2.jpg", texto: "Brindis y coctelería VIP" },
+          { archivo: "foto3.jpg", texto: "Celebración privada con amigos" }
+        ]
+      }
+    };
+
+    function actualizarResumenSeleccion(texto) {
+      const box = document.getElementById("seleccionResumen");
+      if (!box) return;
+      if (!texto) {
+        box.textContent = "";
+        box.classList.remove("visible");
+        return;
+      }
+      box.textContent = texto;
+      box.classList.add("visible");
+    }
+
+    function irARegistro() {
+      const registro = document.getElementById("registro");
+      registro.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => {
+        const input = document.getElementById("nombreCliente");
+        if (input) input.focus({ preventScroll: true });
+      }, 300);
+    }
+
+    function seleccionarSalon(descripcionSalon) {
+      const detalles = document.getElementById("detalles");
+      if (detalles) {
+        const actual = detalles.value.trim();
+        const etiqueta = "Salón seleccionado: " + descripcionSalon;
+        if (!actual.includes(descripcionSalon)) {
+          detalles.value = actual ? etiqueta + " | " + actual : etiqueta;
+        }
+      }
+      actualizarResumenSeleccion("Salón preseleccionado: " + descripcionSalon);
+      irARegistro();
+    }
+
+    function actualizarBotonFiltroActivo(nombreEvento) {
+      const botones = document.querySelectorAll(".btn-filtro");
+      botones.forEach(function (btn) {
+        const filtro = btn.getAttribute("data-filtro") || "";
+        btn.classList.toggle("activo", filtro === (nombreEvento || ""));
+      });
+    }
+
+    function mostrarFotosDeEvento(nombreEvento) {
+      const datos = galeriasPorEvento[nombreEvento];
+      const visor = document.getElementById("visorCategoria");
+      const general = document.getElementById("galeriaGeneralGrid");
+      const titulo = document.getElementById("tituloCategoria");
+      const grid = document.getElementById("fotosCategoriaGrid");
+
+      if (!datos || !visor || !grid) return;
+
+      titulo.textContent = datos.titulo;
+      grid.innerHTML = "";
+
+      datos.fotos.forEach(function (foto) {
+        const ruta = datos.carpeta + "/" + foto.archivo;
+        const slot = document.createElement("div");
+        slot.className = "foto-slot";
+        slot.setAttribute("role", "button");
+        slot.setAttribute("tabindex", "0");
+        slot.onclick = function () { abrirLightbox(slot); };
+        slot.onkeydown = function (e) {
+          if (e.key === "Enter" || e.key === " ") abrirLightbox(slot);
+        };
+
+        const img = document.createElement("img");
+        img.src = ruta;
+        img.alt = foto.texto;
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = datos.fallback;
+        };
+
+        const caption = document.createElement("div");
+        caption.className = "foto-caption";
+        caption.textContent = foto.texto;
+
+        slot.appendChild(img);
+        slot.appendChild(caption);
+        grid.appendChild(slot);
+      });
+
+      visor.style.display = "block";
+      general.style.display = "none";
+      actualizarBotonFiltroActivo(nombreEvento);
+    }
+
+    function cerrarGaleriaEvento() {
+      document.getElementById("visorCategoria").style.display = "none";
+      document.getElementById("galeriaGeneralGrid").style.display = "grid";
+      actualizarBotonFiltroActivo("");
+    }
+
+    function seleccionarEvento(nombreEvento) {
+      const selector = document.getElementById("tipoEvento");
+      if (selector) {
+        selector.value = nombreEvento;
+      }
+      actualizarResumenSeleccion("Evento seleccionado: " + nombreEvento);
+      mostrarFotosDeEvento(nombreEvento);
+      document.getElementById("galeria").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function alCambiarSelector() {
+      const valor = document.getElementById("tipoEvento").value;
+      if (valor) {
+        actualizarResumenSeleccion("Evento seleccionado: " + valor);
+        mostrarFotosDeEvento(valor);
+      } else {
+        actualizarResumenSeleccion("");
+        cerrarGaleriaEvento();
+      }
+    }
+
+    function abrirLightbox(slotElement) {
+      const img = slotElement.querySelector("img");
+      const cap = slotElement.querySelector(".foto-caption");
+      const modal = document.getElementById("lightboxModal");
+      const modalImg = document.getElementById("lightboxImg");
+      const modalCap = document.getElementById("lightboxCaption");
+
+      if (!img || !modal || !modalImg) return;
+      modalImg.src = img.currentSrc || img.src;
+      modalImg.alt = img.alt || "";
+      modalCap.textContent = cap ? cap.textContent : img.alt;
+      modal.classList.add("abierto");
+      document.body.style.overflow = "hidden";
+    }
+
+    function cerrarLightbox() {
+      const modal = document.getElementById("lightboxModal");
+      if (!modal) return;
+      modal.classList.remove("abierto");
+      document.body.style.overflow = "";
+    }
+
+    function cerrarLightboxFondo(event) {
+      if (event.target && event.target.id === "lightboxModal") {
+        cerrarLightbox();
+      }
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        cerrarLightbox();
+      }
+    });
+
+    function mostrarAlerta(texto, tipo) {
+      const alerta = document.getElementById("mensajeAlerta");
+      if (!alerta) return;
+      alerta.textContent = texto;
+      alerta.className = "alerta " + tipo;
+    }
+
+    function limpiarFormulario() {
+      document.getElementById("nombreCliente").value = "";
+      document.getElementById("correoCliente").value = "";
+      document.getElementById("telefonoCliente").value = "";
+      document.getElementById("tipoEvento").value = "";
+      document.getElementById("fechaEvento").value = "";
+      document.getElementById("invitados").value = "";
+      document.getElementById("detalles").value = "";
+      actualizarResumenSeleccion("");
+    }
+
+    async function guardarCliente() {
+      const nombre = document.getElementById("nombreCliente").value.trim();
+      const correo = document.getElementById("correoCliente").value.trim();
+      const telefono = document.getElementById("telefonoCliente").value.trim();
+      const evento = document.getElementById("tipoEvento").value;
+      const fecha = document.getElementById("fechaEvento").value;
+      const invitados = document.getElementById("invitados").value.trim();
+      const detalles = document.getElementById("detalles").value.trim();
+      const btnGuardar = document.getElementById("btnGuardarCliente");
+
+      if (!nombre || !correo || !evento) {
+        mostrarAlerta("Por favor, completa nombre, correo y tipo de evento.", "err");
+        return;
+      }
+
+      const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
+      if (!correoValido) {
+        mostrarAlerta("Introduce un correo electrónico válido.", "err");
+        return;
+      }
+
+      const datos = new URLSearchParams();
+      datos.append("nombre", nombre);
+      datos.append("correo", correo);
+      datos.append("telefono", telefono);
+      datos.append("tipo_evento", evento);
+      datos.append("fecha_evento", fecha);
+      datos.append("invitados", invitados);
+      datos.append("detalles", detalles);
+
+      try {
+        if (btnGuardar) btnGuardar.disabled = true;
+        const respuesta = await fetch("guardar_cliente.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: datos.toString()
+        });
+        const data = await respuesta.json();
+
+        if (!data.ok) {
+          mostrarAlerta(data.mensaje || "No se pudo enviar la solicitud.", "err");
+          return;
+        }
+
+        mostrarAlerta(
+          data.mensaje || "¡Solicitud enviada con éxito! Nos pondremos en contacto contigo pronto.",
+          "ok"
+        );
+        limpiarFormulario();
+      } catch (error) {
+        mostrarAlerta("Error al conectar con el servidor PHP. Verifica que Apache y MySQL estén activos.", "err");
+      } finally {
+        if (btnGuardar) btnGuardar.disabled = false;
+      }
+    }
+  </script>
+
+</body>
+</html>
